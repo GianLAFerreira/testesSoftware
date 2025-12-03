@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <title>Gestão de Tarefas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header>
+    <h1>Gestão de Tarefas</h1>
+  </header>
+
+  <main>
+    <section class="card" id="secRegLogin">
+      <h2>Cadastro e Login</h2>
+      <div class="grid2">
+        <form id="registerForm" novalidate>
+          <h3>Cadastrar</h3>
+          <div class="field">
+            <label for="regNome">Nome</label>
+            <input id="regNome" name="regNome" type="text" placeholder="ex.: Teste" />
+          </div>
+          <div class="field">
+            <label for="regEmail">E-mail</label>
+            <input id="regEmail" name="regEmail" type="email" placeholder="ex.: teste@mail.com" />
+          </div>
+          <div class="field">
+            <label for="regLogin">Login</label>
+            <input id="regLogin" name="regLogin" type="text" placeholder="ex.: teste" />
+          </div>
+          <div class="field">
+            <label for="regSenha">Senha</label>
+            <input id="regSenha" name="regSenha" type="password" placeholder="ex.: Senha123" />
+          </div>
+          <button id="btnRegistrar" type="submit">Cadastrar</button>
+          <div id="regMsg" class="msg"></div>
+        </form>
+
+        <form id="loginForm" novalidate>
+          <h3>Login</h3>
+          <div class="field">
+            <label for="loginUser">Usuário</label>
+            <input id="loginUser" name="loginUser" type="text" placeholder="ex.: teste" />
+          </div>
+          <div class="field">
+            <label for="loginPass">Senha</label>
+            <input id="loginPass" name="loginPass" type="password" placeholder="ex.: Senha123" />
+          </div>
+          <button id="btnLogin" type="submit">Entrar</button>
+          <div id="loginMsg" class="msg"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card" id="secDashboard" style="display:none;">
+      <h2>Dashboard</h2>
+      <div id="welcome"></div>
+
+      <div class="grid2">
+        <form id="taskForm" novalidate>
+          <h3>Criar/Concluir Tarefa</h3>
+          <div class="field">
+            <label for="titulo">Título</label>
+            <input id="titulo" name="titulo" type="text" placeholder="ex.: Implementar API" />
+            <div id="tituloError" class="error"></div>
+          </div>
+          <div class="field">
+            <label for="assigneeId">Atribuir para (userId)</label>
+            <input id="assigneeId" name="assigneeId" type="number" value="2" min="1" />
+          </div>
+          <button id="btnCriar" type="submit" disabled>Criar</button>
+          <div id="taskMsg" class="msg"></div>
+          <div class="field" style="margin-top:10px;">
+            <label for="taskIdDone">ID da tarefa para concluir</label>
+            <input id="taskIdDone" name="taskIdDone" type="number" min="1" />
+            <button id="btnConcluir" type="button">Marcar como Concluída</button>
+          </div>
+        </form>
+
+        <div>
+          <h3>Relatórios</h3>
+          <div class="field">
+            <label for="reportUserId">Relatório por usuário (assignee)</label>
+            <input id="reportUserId" name="reportUserId" type="number" value="2" min="1" />
+          </div>
+          <button id="btnGerarRelatorio" type="button">Gerar Relatório</button>
+          <pre id="reportArea" class="report"></pre>
+
+          <div class="field" style="margin-top:10px;">
+            <label for="periodo">Período</label>
+            <select id="periodo">
+              <option value="7">Últimos 7 dias</option>
+              <option value="30">Últimos 30 dias</option>
+            </select>
+          </div>
+          <button id="btnExportarPdf" type="button">Exportar PDF</button>
+          <div id="exportMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <h3>Tarefas</h3>
+        <table id="tblTasks">
+          <thead>
+            <tr><th>ID</th><th>Título</th><th>Status</th><th>Owner</th><th>Assignee</th></tr>
+          </thead>
+          <tbody id="tasksBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
